@@ -5,8 +5,8 @@ const BASE = '';
 const NAV = [
   { label: 'Ecossistema',   href: BASE + '/',                    key: 'inicio' },
   { label: 'Núcleos',       href: BASE + '/organizacao/',        key: 'organizacao' },
-  { label: 'EU⁺ Empresa',   href: BASE + '/plataformas/',        key: 'plataformas' },
-  { label: 'Liderança',     href: BASE + '/fundador/',           key: 'fundador' },
+  { label: 'Plataformas',   href: 'https://eumaisempresa.com.br/', key: 'plataformas' },
+  { label: 'Bruno Vieira',  href: 'https://brunovieira.eumaisempresa.com.br/', key: 'fundador' },
   { label: 'Insights',      href: BASE + '/artigos/',            key: 'artigos' },
 ];
 
@@ -87,8 +87,8 @@ function buildFooter() {
           <div class="footer-nav-links">
             <a href="${BASE}/">Início</a>
             <a href="${BASE}/organizacao/">Núcleos</a>
-            <a href="${BASE}/fundador/">Liderança</a>
-            <a href="${BASE}/plataformas/">EU⁺ Empresa</a>
+            <a href="https://brunovieira.eumaisempresa.com.br/">Bruno Vieira</a>
+            <a href="https://eumaisempresa.com.br/">Plataformas</a>
             <a href="${BASE}/artigos/">Insights</a>
             <a href="https://ails.eumaisempresa.com.br/">AILs</a>
             <span class="footer-nav-subtitle">Transparência</span>
@@ -134,7 +134,7 @@ function buildFooter() {
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Ecossistema EU⁺ · www.eumaisempresa.com.br · Todos os direitos reservados</p>
+        <p class="footer-copy">© 2026 Ecossistema EU⁺ · institucional.eumaisempresa.com.br · Todos os direitos reservados</p>
         <p class="footer-purpose">Você é o EU. O + soma com você.</p>
       </div>
     </div>`;

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eumaisempresa.com.br/sitemap.xml
+Sitemap: https://institucional.eumaisempresa.com.br/sitemap.xml

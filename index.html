@@ -82,7 +82,7 @@
     .hero-note p { margin: 0; color: var(--text); font-family: 'Cormorant Garamond', serif; font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.25; font-style: italic; }
     .hero-note small { display: block; margin-top: 16px; color: var(--muted); font-size: .67rem; letter-spacing: .13em; line-height: 1.6; text-transform: uppercase; }
 
-    .section { padding: 100px 0; position: relative; }
+    .section { padding: 100px 0; position: relative; scroll-margin-top: calc(var(--nav-h) + 18px); }
     .section--line { border-top: 1px solid var(--border2); }
     .section-head { display: grid; grid-template-columns: minmax(160px, .35fr) minmax(0, 1fr); gap: 38px; margin-bottom: 42px; }
     .section-label { color: var(--gold); font-size: .65rem; font-weight: 600; letter-spacing: .17em; line-height: 1.6; text-transform: uppercase; }
@@ -102,6 +102,7 @@
     .flow-item { padding: 32px 28px; }
     .flow-item h3 { margin: 0 0 10px; color: var(--text); font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 500; }
     .flow-item p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.72; font-weight: 300; }
+    .flow-item .card-link { display: inline-block; margin-top: 16px; }
     .flow-item strong { display: block; margin-bottom: 15px; color: var(--gold); font-size: .62rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
     .flow-divider { position: relative; min-height: 100%; }
     .flow-divider::before { content: '→'; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); color: var(--gold); font-size: 1.15rem; }
@@ -159,7 +160,7 @@
             <p class="hero-desc reveal rd2">O Ecossistema EU⁺ organiza conhecimento, processos e tecnologia para que pessoas e organizações possam agir com mais clareza, menos sobrecarga e soluções que evoluem conforme a realidade exige.</p>
             <div class="hero-actions reveal rd3">
               <a class="button-gold" href="/organizacao/">Conhecer o Ecossistema <span aria-hidden="true">→</span></a>
-              <a class="button-line" href="https://eumaisempresa.com.br/">Conhecer as plataformas <span aria-hidden="true">↗</span></a>
+              <a class="button-line" href="#portas-title">Ver como o Ecossistema se organiza <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <aside class="hero-note reveal rd3" aria-label="Princípio do Ecossistema EU⁺">
@@ -177,17 +178,17 @@
         <div class="container">
           <div class="section-head">
             <p class="section-label">Comece pelo que importa</p>
-            <div><h2 class="section-title" id="portas-title">Conheça o Ecossistema e os espaços que se conectam a ele.</h2><p class="section-copy">Esta página apresenta a identidade, a estrutura e os princípios do Ecossistema. Para conhecer as plataformas comerciais, siga para o site da EU⁺ Empresa; para entender o método, visite o espaço dos AILs.</p></div>
+            <div><h2 class="section-title" id="portas-title">Conheça o Ecossistema e os espaços que se conectam a ele.</h2><p class="section-copy">Esta página apresenta a identidade, a estrutura e os princípios do Ecossistema. Percorra as seções para conhecer como os Núcleos, a EU⁺ Empresa e os AILs se relacionam; os espaços próprios aparecem depois dessa apresentação.</p></div>
           </div>
           <div class="portal-grid">
             <a class="portal-card portal-card--emphasis reveal" href="/organizacao/">
               <span class="card-index">01</span><h3>Ecossistema EU⁺</h3><p>Princípios, identidade, conhecimento, governança e a arquitetura que conecta pessoas, núcleos e plataformas de aplicação.</p><span class="card-link">Conhecer a instituição →</span>
             </a>
-            <a class="portal-card reveal rd1" href="https://eumaisempresa.com.br/">
-              <span class="card-index">02</span><h3>EU⁺ Empresa</h3><p>A estrutura comercial que organiza soluções personalizadas para contextos de vida, negócios, liderança, empreendedorismo, missão e execução.</p><span class="card-link">Acessar o site da EU⁺ Empresa ↗</span>
+            <a class="portal-card reveal rd1" href="#plataformas-title">
+              <span class="card-index">02</span><h3>EU⁺ Empresa</h3><p>A estrutura comercial que organiza soluções personalizadas para contextos de vida, negócios, liderança, empreendedorismo, missão e execução.</p><span class="card-link">Conhecer a estrutura comercial ↓</span>
             </a>
-            <a class="portal-card reveal rd2" href="https://ails.eumaisempresa.com.br/">
-              <span class="card-index">03</span><h3>AILs</h3><p>Ambientes Inteligentes Leves: uma abordagem para construir soluções proporcionais ao problema, com simplicidade, contexto e evolução.</p><span class="card-link">Conhecer os AILs ↗</span>
+            <a class="portal-card reveal rd2" href="#estrutura-title">
+              <span class="card-index">03</span><h3>AILs</h3><p>Ambientes Inteligentes Leves: uma abordagem para construir soluções proporcionais ao problema, com simplicidade, contexto e evolução.</p><span class="card-link">Entender a abordagem ↓</span>
             </a>
           </div>
         </div>
@@ -204,7 +205,7 @@
             <div class="flow-divider" aria-hidden="true"></div>
             <div class="flow-item"><strong>Plataformas comerciais</strong><h3>EU⁺ Empresa</h3><p>Conecta problemas reais, contextos de atuação e soluções que podem ser avaliadas, adaptadas e acompanhadas com responsabilidade.</p></div>
             <div class="flow-divider" aria-hidden="true"></div>
-            <div class="flow-item flow-item--accent"><strong>Aplicação proporcional</strong><h3>Soluções AILs</h3><p>Cada ambiente tem nome, propósito e composição próprios. A solução começa simples e evolui quando a realidade comprova essa necessidade.</p></div>
+            <div class="flow-item flow-item--accent"><strong>Aplicação proporcional</strong><h3>Soluções AILs</h3><p>Cada ambiente tem nome, propósito e composição próprios. A solução começa simples e evolui quando a realidade comprova essa necessidade.</p><a class="card-link" href="https://ails.eumaisempresa.com.br/">Conhecer a abordagem AILs ↗</a></div>
           </div>
         </div>
       </section>
@@ -234,7 +235,7 @@
             <div class="knowledge-side">
               <a class="knowledge-link" href="/organizacao/"><small>Capacidade institucional</small><h3>Conheça os Núcleos que sustentam o Ecossistema →</h3></a>
               <a class="knowledge-link" href="/governanca/"><small>Confiança e continuidade</small><h3>Consulte princípios e instrumentos de governança →</h3></a>
-              <a class="knowledge-link" href="https://ails.eumaisempresa.com.br/"><small>Método de construção</small><h3>Entenda como os AILs evoluem de acordo com o contexto →</h3></a>
+              <a class="knowledge-link" href="#estrutura-title"><small>Método de construção</small><h3>Entenda como os AILs evoluem de acordo com o contexto ↓</h3></a>
             </div>
           </div>
         </div>
@@ -244,7 +245,7 @@
         <div class="container">
           <div class="leadership reveal">
             <div class="leadership-mark" aria-hidden="true">BV</div>
-            <div><p class="section-label">Liderança estratégica</p><h2 id="lideranca-title">Bruno Vieira</h2><p>Bruno Vieira é fundador do Ecossistema EU⁺ e responde por sua direção e coerência institucional. Conheça sua trajetória e atuação profissional em seu espaço próprio.</p><a class="card-link" href="https://brunovieira.eumaisempresa.com.br/">Conhecer Bruno Vieira ↗</a></div>
+            <div><p class="section-label">Liderança estratégica</p><h2 id="lideranca-title">Bruno Vieira</h2><p>Bruno Vieira é fundador do Ecossistema EU⁺ e responde por sua direção e coerência institucional. Conheça sua trajetória e atuação profissional em seu espaço próprio.</p><a class="card-link" href="https://brunovieira.eumaisempresa.com.br/">Conhecer a trajetória de Bruno Vieira ↗</a></div>
           </div>
         </div>
       </section>

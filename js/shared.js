@@ -5,8 +5,8 @@ const BASE = '';
 const NAV = [
   { label: 'Ecossistema',   href: BASE + '/',                    key: 'inicio' },
   { label: 'Núcleos',       href: BASE + '/organizacao/',        key: 'organizacao' },
-  { label: 'Plataformas',   href: 'https://eumaisempresa.com.br/', key: 'plataformas' },
-  { label: 'Bruno Vieira',  href: 'https://brunovieira.eumaisempresa.com.br/', key: 'fundador' },
+  { label: 'Plataformas',   href: BASE + '/#plataformas-title', key: 'plataformas' },
+  { label: 'Bruno Vieira',  href: BASE + '/#lideranca-title', key: 'fundador' },
   { label: 'Insights',      href: BASE + '/artigos/',            key: 'artigos' },
 ];
 
@@ -87,10 +87,10 @@ function buildFooter() {
           <div class="footer-nav-links">
             <a href="${BASE}/">Início</a>
             <a href="${BASE}/organizacao/">Núcleos</a>
-            <a href="https://brunovieira.eumaisempresa.com.br/">Bruno Vieira</a>
-            <a href="https://eumaisempresa.com.br/">Plataformas</a>
+            <a href="${BASE}/#lideranca-title">Bruno Vieira</a>
+            <a href="${BASE}/#plataformas-title">Plataformas</a>
             <a href="${BASE}/artigos/">Insights</a>
-            <a href="https://ails.eumaisempresa.com.br/">AILs</a>
+            <a href="${BASE}/#estrutura-title">AILs</a>
             <span class="footer-nav-subtitle">Transparência</span>
             <a href="${BASE}/governanca/">Governança</a>
           </div>

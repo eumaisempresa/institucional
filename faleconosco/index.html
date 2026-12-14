@@ -64,7 +64,7 @@
     .contact-hero__note p { margin: 0; color: var(--text); font-family: 'Cormorant Garamond', serif; font-size: clamp(1.35rem, 2.3vw, 1.8rem); font-style: italic; line-height: 1.23; }
     .contact-hero__note small { display: block; margin-top: 15px; color: var(--muted); font-size: .66rem; font-weight: 500; letter-spacing: .13em; line-height: 1.65; text-transform: uppercase; }
 
-    .contact-section { padding: 94px 0; border-bottom: 1px solid var(--border2); }
+    .contact-section { padding: 94px 0; border-bottom: 1px solid var(--border2); scroll-margin-top: calc(var(--nav-h) + 18px); }
     .contact-section--quiet { background: rgba(196,151,74,.025); }
     .contact-section__head { display: grid; grid-template-columns: minmax(150px, .32fr) minmax(0, 1fr); gap: 38px; margin-bottom: 42px; }
     .contact-section__label { margin: 0; color: var(--gold); font-size: .64rem; font-weight: 600; letter-spacing: .17em; line-height: 1.6; text-transform: uppercase; }
@@ -80,6 +80,9 @@
     .route p { margin: 0; color: var(--muted); font-size: .84rem; font-weight: 300; line-height: 1.75; }
     .route__action { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: var(--text); font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
     .route__action:hover { color: var(--gold); }
+    .route__detail { display: block; margin-top: 9px; color: var(--muted); font-size: .77rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .route__detail a { color: inherit; text-decoration: underline; text-decoration-color: rgba(196,151,74,.45); text-underline-offset: 3px; }
+    .route__detail a:hover { color: var(--gold); }
 
     .context-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2px; }
     .context-main, .context-links { background: var(--bg2); border: 1px solid var(--border2); }
@@ -156,6 +159,7 @@
               <h3>Ecossistema EU⁺</h3>
               <p>Para conversas estratégicas sobre o Ecossistema, liderança, núcleos, parcerias institucionais e visão de longo prazo.</p>
               <a class="route__action" href="mailto:brunorsvieira@gmail.com?subject=Conversa%20institucional%20%E2%80%94%20Ecossistema%20EU%2B">Escrever para Bruno Vieira <span aria-hidden="true">↗</span></a>
+              <span class="route__detail">E-mail: <a href="mailto:brunorsvieira@gmail.com">brunorsvieira@gmail.com</a></span>
             </article>
 
             <article class="route">
@@ -164,6 +168,7 @@
               <h3>EU⁺ Empresa</h3>
               <p>Para desafios de estrutura, decisões, operação e aplicações das seis plataformas da EU⁺ Empresa.</p>
               <a class="route__action" href="mailto:eumaisempresa@gmail.com?subject=Conversa%20comercial%20%E2%80%94%20EU%2B%20Empresa">Escrever para a EU⁺ Empresa <span aria-hidden="true">↗</span></a>
+              <span class="route__detail">E-mail: <a href="mailto:eumaisempresa@gmail.com">eumaisempresa@gmail.com</a></span>
             </article>
 
             <article class="route">
@@ -172,6 +177,7 @@
               <h3>WhatsApp</h3>
               <p>Para uma aproximação inicial, objetiva e direta. Compartilhe o contexto e indique o ponto que precisa ganhar clareza.</p>
               <a class="route__action" href="https://wa.me/5527998131806?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Ecossistema%20EU%2B%20e%20gostaria%20de%20iniciar%20uma%20conversa." target="_blank" rel="noopener">Iniciar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+              <span class="route__detail">Telefone/WhatsApp: <a href="tel:+5527998131806">(27) 99813-1806</a></span>
             </article>
           </div>
         </div>
@@ -194,8 +200,8 @@
             </div>
             <div class="context-links">
               <a class="context-link" href="/organizacao/"><span><small>Identidade e capacidades</small><strong>Conheça os Núcleos</strong></span><span aria-hidden="true">→</span></a>
-              <a class="context-link" href="https://eumaisempresa.com.br/"><span><small>Aplicação comercial</small><strong>Conheça a EU⁺ Empresa</strong></span><span aria-hidden="true">→</span></a>
-              <a class="context-link" href="https://ails.eumaisempresa.com.br/"><span><small>Abordagem de construção</small><strong>Entenda os AILs</strong></span><span aria-hidden="true">→</span></a>
+              <a class="context-link" href="/#plataformas-title"><span><small>Aplicação comercial</small><strong>Conheça a EU⁺ Empresa</strong></span><span aria-hidden="true">→</span></a>
+              <a class="context-link" href="/#estrutura-title"><span><small>Abordagem de construção</small><strong>Entenda os AILs</strong></span><span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>

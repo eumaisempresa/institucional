@@ -3,11 +3,8 @@ const BASE = '';
 
 // ── NAV ITEMS ──
 const NAV = [
-  { label: 'Ecossistema',   href: BASE + '/',                    key: 'inicio' },
-  { label: 'Núcleos',       href: BASE + '/organizacao/',        key: 'organizacao' },
-  { label: 'Plataformas',   href: BASE + '/#plataformas-title', key: 'plataformas' },
-  { label: 'Bruno Vieira',  href: BASE + '/#lideranca-title', key: 'fundador' },
-  { label: 'Insights',      href: BASE + '/artigos/',            key: 'artigos' },
+  { label: 'Início',            href: BASE + '/',                  key: 'inicio' },
+  { label: 'Gestão e Futuro', href: BASE + '/gestao-e-futuro/',  key: 'gestaoefuturo' },
 ];
 
 const CONTACT = {
@@ -86,11 +83,9 @@ function buildFooter() {
           <div class="footer-nav-title">Ecossistema</div>
           <div class="footer-nav-links">
             <a href="${BASE}/">Início</a>
-            <a href="${BASE}/organizacao/">Núcleos</a>
-            <a href="${BASE}/#lideranca-title">Bruno Vieira</a>
-            <a href="${BASE}/#plataformas-title">Plataformas</a>
-            <a href="${BASE}/artigos/">Insights</a>
-            <a href="${BASE}/#estrutura-title">AILs</a>
+            <a href="${BASE}/nucleos/">Núcleos</a>
+            <a href="${BASE}/gestao-e-futuro/">Gestão e Futuro</a>
+            <a href="${BASE}/faleconosco/">Fale conosco</a>
             <span class="footer-nav-subtitle">Transparência</span>
             <a href="${BASE}/governanca/">Governança</a>
           </div>

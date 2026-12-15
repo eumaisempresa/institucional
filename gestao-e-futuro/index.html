@@ -170,6 +170,8 @@
             gap: 25px;
         }
 
+        .catalog-status { min-height: 1.4em; margin-top: 12px; color: var(--texto-secundario); font-size: 13px; }
+
         .post-card {
             background-color: #FFFFFF;
             color: #1A2530;
@@ -425,8 +427,16 @@
             </div>
 
             <div class="posts-grid" id="posts-container">
-                <p style="color: var(--texto-secundario);">Carregando edições...</p>
+                <article class="post-card" aria-label="Publicação em destaque">
+                    <div>
+                        <div class="post-tags"><span class="tag-badge">Administração</span><span class="tag-badge">Gestão</span></div>
+                        <h3><a href="/gestao-e-futuro/publicacoes/todos-deveriam-fazer-administracao/">Todos deveriam fazer Administração</a></h3>
+                        <p class="post-excerpt">Uma reflexão sobre a importância do pensamento administrativo e de gestão na carreira e no dia a dia dos negócios.</p>
+                    </div>
+                    <div><a href="/gestao-e-futuro/publicacoes/todos-deveriam-fazer-administracao/" class="read-more">Ler matéria completa →</a></div>
+                </article>
             </div>
+            <p id="catalog-status" class="catalog-status" role="status" aria-live="polite"></p>
         </main>
 
         <!-- SEÇÃO 2: FÓRUM CLEAN DE DISCUSSÃO -->
@@ -448,7 +458,7 @@
                 </div>
 
                 <div id="containerTopicos">
-                    <p style="color: #718096;">Carregando tópicos...</p>
+                    <p style="color: #718096;">As discussões públicas ficam disponíveis nesta área.</p>
                 </div>
             </div>
 
@@ -473,7 +483,7 @@
 
         <!-- RODAPÉ DO ECOSSISTEMA EU+ -->
         <footer class="rodape-ecossistema">
-            <div class="slogan-ecossistema">"Você é o EU. Nós somos o ⁺ que soma com você."</div>
+            <div class="slogan-ecossistema">Você é o EU. Nós somos o + que soma com você.</div>
 
             <div class="grid-plataformas">
                 <div class="item-plataforma">
@@ -521,6 +531,12 @@
     <script>
         const APPSCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbwqiY8Qa7TZ3ikm-NjRSZ6ejRQNoUVitzbayhi_TEGCdXvzPG8mSQina-D5ejT3qrMw/exec';
         const URL_REVISTA = 'https://institucional.eumaisempresa.com.br/gestao-e-futuro';
+        const PUBLICACAO_DESTAQUE = {
+            titulo: 'Todos deveriam fazer Administração',
+            resumo: 'Uma reflexão sobre a importância do pensamento administrativo e de gestão na carreira e no dia a dia dos negócios.',
+            tags: ['Administração', 'Gestão'],
+            url: '/gestao-e-futuro/publicacoes/todos-deveriam-fazer-administracao/'
+        };
         function normalizarUrlPublicacao(url) {
             if (!url) return '#';
             if (url.startsWith('/gestao-e-futuro/')) return url;
@@ -549,14 +565,32 @@
         }
 
         // CARREGAR PUBLICAÇÕES
+        function mostrarPublicacaoDeDestaque(mensagem) {
+            todosOsPosts = [PUBLICACAO_DESTAQUE];
+            document.getElementById('catalog-status').textContent = mensagem;
+            gerarBotoesDeTags(todosOsPosts);
+            renderizarPosts(todosOsPosts);
+        }
+
         async function carregarPublicacoes() {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 7000);
             try {
-                const response = await fetch(APPSCRIPT_URL);
-                todosOsPosts = await response.json();
+                const response = await fetch(APPSCRIPT_URL, { signal: controller.signal });
+                if (!response.ok) throw new Error(`Falha HTTP ${response.status}`);
+                const posts = await response.json();
+                if (!Array.isArray(posts) || posts.length === 0) {
+                    mostrarPublicacaoDeDestaque('Não há novas edições no catálogo neste momento. Você ainda pode ler a publicação em destaque.');
+                    return;
+                }
+                todosOsPosts = posts;
+                document.getElementById('catalog-status').textContent = '';
                 gerarBotoesDeTags(todosOsPosts);
                 renderizarPosts(todosOsPosts);
             } catch (erro) {
-                console.error('Erro:', erro);
+                mostrarPublicacaoDeDestaque('O catálogo não pôde ser atualizado agora. A publicação em destaque continua disponível.');
+            } finally {
+                clearTimeout(timeoutId);
             }
         }
 
@@ -632,14 +666,15 @@
         // LÓGICA DO FÓRUM CLEAN
         async function carregarTopicosForum() {
             const container = document.getElementById('containerTopicos');
-            container.innerHTML = '<p style="color: #718096;">Carregando discussões...</p>';
-
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 7000);
             try {
-                const res = await fetch(APPSCRIPT_URL + '?action=getTopicos');
+                const res = await fetch(APPSCRIPT_URL + '?action=getTopicos', { signal: controller.signal });
+                if (!res.ok) throw new Error(`Falha HTTP ${res.status}`);
                 topicosForum = await res.json();
 
-                if (topicosForum.length === 0) {
-                    container.innerHTML = '<p style="color: #718096;">Nenhum tópico de discussão criado ainda. Seja o primeiro!</p>';
+                if (!Array.isArray(topicosForum) || topicosForum.length === 0) {
+                    container.innerHTML = '<p style="color: #718096;">Ainda não há discussões publicadas. Você pode iniciar uma conversa.</p>';
                     return;
                 }
 
@@ -653,7 +688,9 @@
                     </div>
                 `).join('');
             } catch (e) {
-                container.innerHTML = '<p style="color: #718096;">Erro ao carregar os tópicos.</p>';
+                container.innerHTML = '<p style="color: #718096;">Não foi possível atualizar as discussões agora. Tente novamente em alguns instantes.</p>';
+            } finally {
+                clearTimeout(timeoutId);
             }
         }
 
@@ -702,22 +739,29 @@
 
         async function carregarRespostasThread(id) {
             const container = document.getElementById('containerRespostas');
-            container.innerHTML = '<p style="color: #718096;">Carregando interações...</p>';
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 7000);
+            try {
+                const res = await fetch(APPSCRIPT_URL + '?action=getRespostas&id_topico=' + encodeURIComponent(id), { signal: controller.signal });
+                if (!res.ok) throw new Error(`Falha HTTP ${res.status}`);
+                const respostas = await res.json();
 
-            const res = await fetch(APPSCRIPT_URL + '?action=getRespostas&id_topico=' + id);
-            const respostas = await res.json();
+                if (!Array.isArray(respostas) || respostas.length === 0) {
+                    container.innerHTML = '<p style="color: #718096; margin-bottom: 20px;">Ainda não há respostas nesta discussão. Você pode contribuir abaixo.</p>';
+                    return;
+                }
 
-            if (respostas.length === 0) {
-                container.innerHTML = '<p style="color: #718096; margin-bottom: 20px;">Nenhuma resposta registrada ainda. Adicione o seu comentário abaixo!</p>';
-                return;
+                container.innerHTML = respostas.map(r => `
+                    <div class="resposta-card">
+                        <div class="resposta-meta">${r.autor} • ${r.data}</div>
+                        <div class="resposta-texto">${r.resposta}</div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                container.innerHTML = '<p style="color: #718096; margin-bottom: 20px;">Não foi possível atualizar as respostas agora. Tente novamente em alguns instantes.</p>';
+            } finally {
+                clearTimeout(timeoutId);
             }
-
-            container.innerHTML = respostas.map(r => `
-                <div class="resposta-card">
-                    <div class="resposta-meta">${r.autor} • ${r.data}</div>
-                    <div class="resposta-texto">${r.resposta}</div>
-                </div>
-            `).join('');
         }
 
         async function salvarResposta() {

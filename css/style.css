@@ -9,7 +9,7 @@
   --bg4:     #13263C;
   --gold:    #C4974A;
   --text:    #EEF0F2;
-  --muted:   #7A8FA3;
+  --muted:   #92A4B5;
   --border:  rgba(196,151,74,0.18);
   --border2: rgba(196,151,74,0.07);
   --nav-h:   64px;
@@ -430,11 +430,11 @@ footer::before {
   align-items: center; flex-wrap: wrap; gap: 10px;
 }
 
-.footer-copy { font-size: 0.68rem; font-weight: 300; color: rgba(122,143,163,0.4); }
-.footer-purpose { font-family: 'Cormorant Garamond', serif; font-size: 0.86rem; font-weight: 300; font-style: italic; color: rgba(196,151,74,0.38); }
+.footer-copy { font-size: 0.68rem; font-weight: 300; color: var(--muted); }
+.footer-purpose { font-family: 'Cormorant Garamond', serif; font-size: 0.86rem; font-weight: 300; font-style: italic; color: var(--gold); }
 
 /* ── REVEAL ── */
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.42s cubic-bezier(0.22,1,0.36,1), transform 0.42s cubic-bezier(0.22,1,0.36,1); }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 .rd1 { transition-delay: 0.08s; }
 .rd2 { transition-delay: 0.16s; }

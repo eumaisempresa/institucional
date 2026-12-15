@@ -119,8 +119,18 @@
     .contact-closing a:hover { background: var(--gold2); transform: translateY(-2px); }
     .contact-closing a:active { transform: scale(.97); }
 
+    .quick-contact { max-width: 760px; margin-top: 44px; padding: 30px; border: 1px solid var(--border2); background: var(--bg2); }
+    .quick-contact__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .quick-contact label { display: grid; gap: 8px; color: var(--text); font-size: .78rem; }
+    .quick-contact label:last-of-type { grid-column: 1 / -1; }
+    .quick-contact input, .quick-contact select, .quick-contact textarea { width: 100%; padding: 12px 13px; border: 1px solid var(--border); border-radius: 2px; background: var(--bg); color: var(--text); font: inherit; }
+    .quick-contact textarea { min-height: 112px; resize: vertical; }
+    .quick-contact input:focus-visible, .quick-contact select:focus-visible, .quick-contact textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .quick-contact button { margin-top: 18px; cursor: pointer; }
+    .quick-contact__note { margin: 13px 0 0; color: var(--muted); font-size: .76rem; line-height: 1.65; }
+
     @media (max-width: 900px) { .contact-hero__grid, .context-grid { grid-template-columns: 1fr; } .contact-hero__note { max-width: 500px; } .routes, .presence { grid-template-columns: 1fr; } .route { min-height: auto; } .prepare-grid { grid-template-columns: repeat(2, 1fr); gap: 30px 18px; } .context-links { grid-template-rows: auto; } }
-    @media (max-width: 650px) { .contact-hero { min-height: auto; padding: 83px 0 61px; } .contact-section, .contact-closing { padding: 70px 0; } .contact-section__head { grid-template-columns: 1fr; gap: 13px; } .context-main { padding: 29px 24px; } .context-link { padding: 22px 23px; } .prepare-grid { grid-template-columns: 1fr; gap: 28px; } }
+    @media (max-width: 650px) { .contact-hero { min-height: auto; padding: 83px 0 61px; } .contact-section, .contact-closing { padding: 70px 0; } .contact-section__head { grid-template-columns: 1fr; gap: 13px; } .context-main { padding: 29px 24px; } .context-link { padding: 22px 23px; } .prepare-grid { grid-template-columns: 1fr; gap: 28px; } .quick-contact { padding: 22px 18px; } .quick-contact__grid { grid-template-columns: 1fr; } .quick-contact label:last-of-type { grid-column: auto; } .quick-contact button { width: 100%; } }
   </style>
 </head>
 <body>
@@ -133,7 +143,7 @@
           <div>
             <p class="contact-kicker">Ecossistema EU⁺ · Conversa com contexto</p>
             <h1 id="contact-title">Comece pela conversa que <em>precisa</em> acontecer.</h1>
-            <p class="contact-hero__lead">O Ecossistema EU⁺ recebe conversas sobre liderança, organização, decisões de negócio e construções progressivas de solução. Escolha o caminho mais próximo do seu contexto — sem formulários automáticos, sem camadas desnecessárias.</p>
+            <p class="contact-hero__lead">O Ecossistema EU⁺ recebe conversas sobre liderança, organização, decisões de negócio e construções progressivas de solução. Escolha o caminho mais próximo do seu contexto. Se preferir, use o formulário curto para preparar uma mensagem que você revisará no WhatsApp antes de enviar.</p>
           </div>
           <aside class="contact-hero__note" aria-label="Orientação de contato">
             <p>Clareza antes da proposta.<br>Contexto antes da resposta.</p>
@@ -213,7 +223,7 @@
             <p class="contact-section__label">Uma boa mensagem</p>
             <div>
               <h2 class="contact-section__title" id="prepare-title">Quatro informações que tornam a conversa mais útil.</h2>
-              <p class="contact-section__copy">Não é um formulário. É uma referência simples para você apresentar a situação com objetividade, preservando a profundidade necessária.</p>
+              <p class="contact-section__copy">Use estas perguntas para preparar uma apresentação objetiva da situação, preservando a profundidade necessária.</p>
             </div>
           </div>
           <div class="prepare-grid">
@@ -222,6 +232,23 @@
             <article class="prepare"><span class="prepare__bar"></span><small>03 · Impacto</small><h3>O que está sendo afetado?</h3><p>Mostre o efeito prático da situação: pessoas, tempo, crescimento, continuidade, capacidade ou execução.</p></article>
             <article class="prepare"><span class="prepare__bar"></span><small>04 · Próximo passo</small><h3>O que você espera organizar?</h3><p>Não precisa pedir uma solução. Basta dizer o que precisa ganhar clareza, estrutura ou possibilidade de evolução.</p></article>
           </div>
+          <form class="quick-contact" id="quick-contact-form">
+            <div class="quick-contact__grid">
+              <label for="contact-name">Seu nome <span>(opcional)</span><input id="contact-name" name="name" autocomplete="name" maxlength="80"></label>
+              <label for="contact-subject">Assunto
+                <select id="contact-subject" name="subject">
+                  <option>Conversa institucional</option>
+                  <option>EU⁺ Empresa e soluções</option>
+                  <option>Ambientes Inteligentes Leves (AILs)</option>
+                  <option>Parcerias</option>
+                  <option>Outro assunto</option>
+                </select>
+              </label>
+              <label for="contact-context">Em poucas palavras, qual é o seu contexto?<textarea id="contact-context" name="context" maxlength="700" required placeholder="Conte o que está acontecendo e o que precisa ganhar clareza."></textarea></label>
+            </div>
+            <button class="button-gold" type="submit">Preparar mensagem no WhatsApp <span aria-hidden="true">↗</span></button>
+            <p class="quick-contact__note">Este site não armazena o que você escrever. Ao continuar, uma mensagem pré-preenchida será aberta no WhatsApp para você revisar e enviar quando quiser. Nada é enviado automaticamente.</p>
+          </form>
         </div>
       </section>
 
@@ -258,6 +285,14 @@
   <script>
     buildNav('faleconosco');
     buildFooter();
+    document.getElementById('quick-contact-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const subject = document.getElementById('contact-subject').value;
+      const context = document.getElementById('contact-context').value.trim();
+      const message = `Olá, vim pelo site do Ecossistema EU+.\nAssunto: ${subject}\n${name ? `Meu nome: ${name}\n` : ''}Contexto: ${context}`;
+      window.open(`https://wa.me/5527998131806?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    });
   </script>
 </body>
 </html>

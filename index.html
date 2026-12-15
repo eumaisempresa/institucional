@@ -31,7 +31,7 @@
         "name": "Ecossistema EU⁺",
         "url": "https://institucional.eumaisempresa.com.br/",
         "description": "Ecossistema que organiza conhecimento, processos e tecnologia para ampliar a capacidade de pessoas e organizações.",
-        "founder": { "@type": "Person", "name": "Bruno Vieira", "url": "https://brunovieira.eumaisempresa.com.br/" },
+        "founder": { "@type": "Person", "name": "Bruno Vieira" },
         "sameAs": [
           "https://www.linkedin.com/company/eumaisempresa/",
           "https://www.instagram.com/eumaisempresa/"
@@ -61,7 +61,7 @@
 
   <style>
     /* Home EU⁺ — clareza institucional, densidade editorial e acentos dourados. */
-    .home-hero { min-height: min(780px, calc(100vh - 64px)); display: grid; align-items: center; position: relative; overflow: hidden; padding: 88px 0 76px; border-bottom: 1px solid var(--border2); }
+    .home-hero { min-height: min(650px, calc(100vh - 64px)); display: grid; align-items: center; position: relative; overflow: hidden; padding: 64px 0 58px; border-bottom: 1px solid var(--border2); }
     .home-hero::before { content: ''; position: absolute; width: 720px; height: 720px; top: -240px; right: -200px; border: 1px solid rgba(196,151,74,.16); border-radius: 50%; box-shadow: 0 0 0 92px rgba(196,151,74,.025), 0 0 0 184px rgba(196,151,74,.018); pointer-events: none; }
     .home-hero::after { content: ''; position: absolute; width: 440px; height: 440px; bottom: -330px; left: 10%; border: 1px solid rgba(196,151,74,.12); border-radius: 50%; pointer-events: none; }
     .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); gap: 64px; align-items: end; }
@@ -90,8 +90,9 @@
     .section-copy { max-width: 670px; margin: 18px 0 0; color: var(--muted); font-size: .96rem; font-weight: 300; line-height: 1.85; }
 
     .portal-grid { display: grid; grid-template-columns: 1.08fr 1fr 1fr; gap: 2px; }
-    .portal-card { min-height: 300px; padding: 32px; background: var(--bg2); border-top: 2px solid transparent; text-decoration: none; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+    .portal-card { display: block; min-height: 300px; padding: 32px; color: inherit; background: var(--bg2); border-top: 2px solid transparent; text-decoration: none; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
     .portal-card:hover { background: var(--bg3); border-color: var(--gold); transform: translateY(-3px); }
+    .portal-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .portal-card--emphasis { background: linear-gradient(135deg, rgba(196,151,74,.14), var(--bg2) 55%); }
     .card-index { display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; color: var(--gold); border: 1px solid rgba(196,151,74,.36); border-radius: 50%; font-size: .7rem; letter-spacing: .1em; }
     .portal-card h3 { margin: 48px 0 12px; color: var(--text); font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 500; }
@@ -133,7 +134,9 @@
     .knowledge-link h3 { margin: 9px 0 0; color: var(--text); font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 500; }
 
     .leadership { display: grid; grid-template-columns: .38fr 1fr; gap: 42px; align-items: center; padding: 48px; border: 1px solid var(--border); background: linear-gradient(135deg, var(--bg2), rgba(196,151,74,.06)); }
-    .leadership-mark { display: grid; width: 130px; height: 130px; align-items: center; justify-content: center; color: var(--gold); border: 1px solid rgba(196,151,74,.45); border-radius: 50%; font-family: 'Cormorant Garamond', serif; font-size: 3.4rem; font-style: italic; }
+    .leadership-photo { width: 160px; margin: 0; }
+    .leadership-photo img { display: block; width: 160px; height: 160px; object-fit: cover; border-radius: 2px; border: 1px solid rgba(196,151,74,.45); }
+    .leadership-photo figcaption { margin-top: 8px; color: var(--muted); font-size: .66rem; line-height: 1.5; }
     .leadership h2 { margin: 0 0 10px; color: var(--text); font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 500; }
     .leadership p { max-width: 700px; margin: 0; color: var(--muted); font-size: .9rem; font-weight: 300; line-height: 1.8; }
     .leadership .card-link { margin-top: 18px; }
@@ -148,7 +151,7 @@
     .journey-links strong { color: var(--text); font-size: .76rem; font-weight: 600; letter-spacing: .06em; }
     .journey-links span { color: var(--muted); font-size: .78rem; line-height: 1.5; }
 
-    @media (max-width: 900px) { .hero-grid, .knowledge-grid, .leadership { grid-template-columns: 1fr; } .hero-note { max-width: 520px; } .portal-grid, .principles { grid-template-columns: 1fr; } .portal-card { min-height: auto; } .portal-card h3 { margin-top: 30px; } .flow-panel { grid-template-columns: 1fr; } .flow-divider { min-height: 32px; } .flow-divider::before { content: '↓'; } .fronts { grid-template-columns: repeat(2, 1fr); } .leadership-mark { width: 110px; height: 110px; } }
+    @media (max-width: 900px) { .hero-grid, .knowledge-grid, .leadership { grid-template-columns: 1fr; } .hero-note { max-width: 520px; } .portal-grid, .principles { grid-template-columns: 1fr; } .portal-card { min-height: auto; } .portal-card h3 { margin-top: 30px; } .flow-panel { grid-template-columns: 1fr; } .flow-divider { min-height: 32px; } .flow-divider::before { content: '↓'; } .fronts { grid-template-columns: repeat(2, 1fr); } .leadership-photo { width: 136px; } .leadership-photo img { width: 136px; height: 136px; } }
     @media (max-width: 650px) { .journey-links { grid-template-columns: 1fr; } .home-hero { padding: 72px 0 64px; } .section { padding: 72px 0; } .section-head { grid-template-columns: 1fr; gap: 13px; } .fronts { grid-template-columns: 1fr; } .knowledge-main, .leadership { padding: 29px 24px; } .hero-actions { align-items: stretch; flex-direction: column; } .button-gold, .button-line { width: 100%; } }
   </style>
 </head>
@@ -163,14 +166,17 @@
             <p class="eyebrow reveal">Ecossistema EU⁺ · Instituição</p>
             <h1 class="hero-title reveal rd1" id="home-title">Inteligência aplicada para <em>ampliar capacidade.</em></h1>
             <p class="hero-desc reveal rd2">O Ecossistema EU⁺ organiza conhecimento, processos e tecnologia para que pessoas e organizações possam agir com mais clareza, menos sobrecarga e soluções que evoluem conforme a realidade exige.</p>
-
+            <div class="hero-actions reveal rd3" aria-label="Próximos passos">
+              <a class="button-gold" href="https://www.eumaisempresa.com.br/" target="_blank" rel="noopener">Conhecer a EU⁺ Empresa <span aria-hidden="true">↗</span></a>
+              <a class="button-line" href="/faleconosco/">Falar com a EU⁺ <span aria-hidden="true">→</span></a>
+            </div>
           </div>
           <aside class="hero-note reveal rd3" aria-label="Princípio do Ecossistema EU⁺">
             <svg width="68" height="68" viewBox="0 0 68 68" fill="none" aria-hidden="true">
               <circle cx="34" cy="34" r="32.5" stroke="rgba(196,151,74,.22)"/><circle cx="34" cy="34" r="23" stroke="rgba(196,151,74,.36)"/><circle cx="34" cy="34" r="13" stroke="rgba(196,151,74,.25)"/>
               <path d="M34 23v22M23 34h22" stroke="#C4974A" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <p>“Você é o EU.<br>Nós somos o + soma com você.”</p>
+            <p>Você é o EU.<br>Nós somos o + que soma com você.</p>
             <small>Capacidade humana, estrutura e evolução responsável.</small>
           </aside>
         </div>
@@ -183,15 +189,15 @@
             <div><h2 class="section-title" id="portas-title">Conheça o Ecossistema e os espaços que se conectam a ele.</h2><p class="section-copy">Esta página apresenta a identidade, a estrutura e os princípios do Ecossistema. Percorra as seções para conhecer como os Núcleos, a EU⁺ Empresa e os AILs se relacionam; os espaços próprios aparecem depois dessa apresentação.</p></div>
           </div>
           <div class="portal-grid">
-            <article class="portal-card portal-card--emphasis reveal">
-              <span class="card-index">01</span><h3>Ecossistema EU⁺</h3><p>Princípios, identidade, conhecimento, governança e a arquitetura que conecta pessoas, núcleos e plataformas de aplicação.</p>
-            </article>
-            <article class="portal-card reveal rd1">
-              <span class="card-index">02</span><h3>EU⁺ Empresa</h3><p>A estrutura comercial que organiza soluções personalizadas para contextos de vida, negócios, liderança, empreendedorismo, missão e execução.</p>
-            </article>
-            <article class="portal-card reveal rd2">
-              <span class="card-index">03</span><h3>AILs</h3><p>Ambientes Inteligentes Leves: uma abordagem para construir soluções proporcionais ao problema, com simplicidade, contexto e evolução.</p>
-            </article>
+            <a class="portal-card portal-card--emphasis reveal" href="#estrutura-title" aria-label="01 — Ver como o Ecossistema EU+ se organiza">
+              <span class="card-index">01</span><h3>Ecossistema EU⁺</h3><p>Princípios, identidade, conhecimento, governança e a arquitetura que conecta pessoas, núcleos e plataformas de aplicação.</p><span class="card-link">Ver como se organiza <span aria-hidden="true">↓</span></span>
+            </a>
+            <a class="portal-card reveal rd1" href="#plataformas-title" aria-label="02 — Ver onde a EU+ Empresa apresenta suas plataformas">
+              <span class="card-index">02</span><h3>EU⁺ Empresa</h3><p>A estrutura comercial que organiza soluções personalizadas para contextos de vida, negócios, liderança, empreendedorismo, missão e execução.</p><span class="card-link">Ver aplicação comercial <span aria-hidden="true">↓</span></span>
+            </a>
+            <a class="portal-card reveal rd2" href="#estrutura-title" aria-label="03 — Entender como os AILs se conectam ao Ecossistema">
+              <span class="card-index">03</span><h3>AILs</h3><p>Ambientes Inteligentes Leves: uma abordagem para construir soluções proporcionais ao problema, com simplicidade, contexto e evolução.</p><span class="card-link">Ver como se conectam <span aria-hidden="true">↓</span></span>
+            </a>
           </div>
         </div>
       </section>
@@ -225,19 +231,18 @@
 
       <section class="section" aria-labelledby="plataformas-title">
         <div class="container">
-          <div class="section-head"><p class="section-label">Aplicação comercial</p><div><h2 class="section-title" id="plataformas-title">As plataformas da EU⁺ Empresa têm um espaço próprio.</h2><p class="section-copy">Cada plataforma atende a contextos e necessidades específicos. Para conhecer as soluções e escolher por onde começar, acesse o domínio principal da EU⁺ Empresa.</p></div></div>
-
+          <div class="section-head"><p class="section-label">Aplicação comercial</p><div><h2 class="section-title" id="plataformas-title">As plataformas da EU⁺ Empresa têm um espaço próprio.</h2><p class="section-copy">Cada plataforma atende a contextos e necessidades específicos. Depois de conhecer a arquitetura institucional, acesse o site principal da EU⁺ Empresa para explorar as soluções e escolher por onde começar.</p><a class="button-gold" href="https://www.eumaisempresa.com.br/" target="_blank" rel="noopener">Acessar a EU⁺ Empresa <span aria-hidden="true">↗</span></a></div></div>
         </div>
       </section>
 
       <section class="section section--line" aria-labelledby="conhecimento-title">
         <div class="container">
           <div class="knowledge-grid reveal">
-            <article class="knowledge-main"><p class="section-label">Patrimônio intelectual</p><h2 id="conhecimento-title">O que aprendemos precisa continuar útil.</h2><p>Documentos, artigos, laboratório e governança registram decisões, princípios e aprendizados do Ecossistema. O objetivo é fazer com que o conhecimento se torne mais claro, atualizável e reutilizável — não apenas arquivado.</p></article>
+            <article class="knowledge-main"><p class="section-label">Patrimônio intelectual</p><h2 id="conhecimento-title">O que aprendemos precisa continuar útil.</h2><p>A governança apresenta princípios e aprendizados institucionais selecionados. Documentos e registros internos só são divulgados quando formalizados e aprovados para publicação; esta página não implica prestação pública de contas ou divulgação de decisões internas.</p></article>
             <div class="knowledge-side">
               <article class="knowledge-link"><small>Capacidade institucional</small><h3>Os Núcleos sustentam o Ecossistema.</h3></article>
               <article class="knowledge-link"><small>Confiança e continuidade</small><h3>Princípios e instrumentos de governança preservam coerência institucional.</h3></article>
-              <a class="knowledge-link" href="#estrutura-title"><small>Método de construção</small><h3>Entenda como os AILs evoluem de acordo com o contexto ↓</h3></a>
+              <a class="knowledge-link" href="#estrutura-title"><small>Arquitetura de aplicação</small><h3>Veja como os AILs se conectam às plataformas ↓</h3></a>
             </div>
           </div>
         </div>
@@ -246,8 +251,8 @@
       <section class="section" aria-labelledby="lideranca-title">
         <div class="container">
           <div class="leadership reveal">
-            <div class="leadership-mark" aria-hidden="true">BV</div>
-            <div><p class="section-label">Liderança estratégica</p><h2 id="lideranca-title">Bruno Vieira</h2><p>Bruno Vieira é fundador do Ecossistema EU⁺ e responde por sua direção e coerência institucional. Conheça sua trajetória e atuação profissional em seu espaço próprio.</p></div>
+            <figure class="leadership-photo"><img src="/img/bruno-vieira.jpeg" width="160" height="160" loading="lazy" decoding="async" alt="Retrato profissional de Bruno Vieira"><figcaption>Bruno Vieira · Serra, Espírito Santo</figcaption></figure>
+            <div><p class="section-label">Liderança estratégica</p><h2 id="lideranca-title">Bruno Vieira</h2><p>Fundador do Ecossistema EU⁺, administrador registrado no CRA-ES sob nº 28692, com mais de 25 anos de experiência em varejo, atacarejo, vendas corporativas e gestão comercial. Sua formação reúne Administração, especializações em gestão estratégica, controladoria e finanças, além de programas executivos. Sua atuação se concentra na estruturação de negócios, operações e inteligência aplicada à gestão.</p></div>
           </div>
         </div>
       </section>
@@ -261,7 +266,6 @@
             <a href="/nucleos/"><strong>Conhecer os Núcleos</strong><span>Capacidades que sustentam o Ecossistema →</span></a>
             <a href="https://eumaisempresa.com.br/"><strong>EU⁺ Empresa e plataformas ↗</strong><span>Conhecer as aplicações comerciais</span></a>
             <a href="https://ails.eumaisempresa.com.br/"><strong>Abordagem AILs ↗</strong><span>Entender os Ambientes Inteligentes Leves</span></a>
-            <a href="https://brunovieira.eumaisempresa.com.br/"><strong>Bruno Vieira ↗</strong><span>Conhecer a liderança do Ecossistema</span></a>
           </div>
           <a class="button-gold" href="/faleconosco/">Iniciar uma conversa <span aria-hidden="true">→</span></a>
         </div>

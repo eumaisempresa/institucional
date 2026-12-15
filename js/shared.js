@@ -130,7 +130,7 @@ function buildFooter() {
 
       <div class="footer-bottom">
         <p class="footer-copy">© 2026 Ecossistema EU⁺ · institucional.eumaisempresa.com.br · Todos os direitos reservados</p>
-        <p class="footer-purpose">Você é o EU. O + soma com você.</p>
+          <p class="footer-purpose">Você é o EU. Nós somos o + que soma com você.</p>
       </div>
     </div>`;
 }

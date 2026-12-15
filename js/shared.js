@@ -20,11 +20,7 @@ function buildNav(activeKey) {
   const links = NAV.map(item =>
     `<li><a href="${item.href}" class="${item.key === activeKey ? 'active' : ''}">${item.label}</a></li>`
   ).join('');
-
-  document.getElementById('topnav').innerHTML = `
-    <div class="container">
-      <a href="${BASE}/" class="nav-logo">EU<sup class="plus">+</sup></a>
-      <ul class="nav-links" id="nav-links">${links}</ul>
+  const cta = activeKey === 'inicio' ? '' : `
       <div class="nav-cta">
         <a href="${BASE}/faleconosco/">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -33,7 +29,13 @@ function buildNav(activeKey) {
           </svg>
           Fale conosco
         </a>
-      </div>
+      </div>`;
+
+  document.getElementById('topnav').innerHTML = `
+    <div class="container">
+      <a href="${BASE}/" class="nav-logo">EU<sup class="plus">+</sup></a>
+      <ul class="nav-links" id="nav-links">${links}</ul>
+      ${cta}
       <button class="nav-burger" id="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
           <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>

@@ -104,7 +104,6 @@
 
     .portal-grid { display: grid; grid-template-columns: 1.08fr 1fr 1fr; gap: 2px; }
     .portal-card { display: block; min-height: 300px; padding: 32px; color: inherit; background: var(--bg2); border-top: 2px solid transparent; text-decoration: none; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
-    .portal-card:hover { background: var(--bg3); border-color: var(--gold); transform: translateY(-3px); }
     .portal-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .portal-card--emphasis { background: linear-gradient(135deg, rgba(196,151,74,.14), var(--bg2) 55%); }
     .card-index { display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; color: var(--gold); border: 1px solid rgba(196,151,74,.36); border-radius: 50%; font-size: .7rem; letter-spacing: .1em; }
@@ -199,15 +198,15 @@
             <div><h2 class="section-title" id="portas-title">Conheça o Ecossistema e os espaços que se conectam a ele.</h2><p class="section-copy">Esta página apresenta a identidade, a estrutura e os princípios do Ecossistema. Percorra as seções para conhecer como os Núcleos, a EU⁺ Empresa e os AILs se relacionam; os espaços próprios aparecem depois dessa apresentação.</p></div>
           </div>
           <div class="portal-grid">
-            <a class="portal-card portal-card--emphasis reveal" href="#estrutura-title" aria-label="01 — Ver como o Ecossistema EU+ se organiza">
-              <span class="card-index">01</span><h3>Ecossistema EU⁺</h3><p>Princípios, identidade, conhecimento, governança e a arquitetura que conecta pessoas, núcleos e plataformas de aplicação.</p><span class="card-link">Ver como se organiza <span aria-hidden="true">↓</span></span>
-            </a>
-            <a class="portal-card reveal rd1" href="#plataformas-title" aria-label="02 — Ver onde a EU+ Empresa apresenta suas plataformas">
-              <span class="card-index">02</span><h3>EU⁺ Empresa</h3><p>A estrutura comercial que organiza soluções personalizadas para contextos de vida, negócios, liderança, empreendedorismo, missão e execução.</p><span class="card-link">Ver aplicação comercial <span aria-hidden="true">↓</span></span>
-            </a>
-            <a class="portal-card reveal rd2" href="#estrutura-title" aria-label="03 — Entender como os AILs se conectam ao Ecossistema">
-              <span class="card-index">03</span><h3>AILs</h3><p>Ambientes Inteligentes Leves: uma abordagem para construir soluções proporcionais ao problema, com simplicidade, contexto e evolução.</p><span class="card-link">Ver como se conectam <span aria-hidden="true">↓</span></span>
-            </a>
+            <article class="portal-card portal-card--emphasis reveal">
+              <span class="card-index">01</span><h3>Ecossistema EU⁺</h3><p>Princípios, identidade, conhecimento, governança e a arquitetura que conecta pessoas, núcleos e plataformas de aplicação.</p>
+            </article>
+            <article class="portal-card reveal rd1">
+              <span class="card-index">02</span><h3>EU⁺ Empresa</h3><p>A estrutura comercial que organiza soluções personalizadas para contextos de vida, negócios, liderança, empreendedorismo, missão e execução.</p>
+            </article>
+            <article class="portal-card reveal rd2">
+              <span class="card-index">03</span><h3>AILs</h3><p>Ambientes Inteligentes Leves: uma abordagem para construir soluções proporcionais ao problema, com simplicidade, contexto e evolução.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -241,7 +240,7 @@
 
       <section class="section" aria-labelledby="plataformas-title">
         <div class="container">
-          <div class="section-head"><p class="section-label">Aplicação comercial</p><div><h2 class="section-title" id="plataformas-title">As plataformas da EU⁺ Empresa têm um espaço próprio.</h2><p class="section-copy">Cada plataforma atende a contextos e necessidades específicos. Ao final desta apresentação, você poderá conhecer o site comercial e escolher por onde começar.</p><a class="card-link" href="#contato-title">Ir ao próximo passo no fim da página <span aria-hidden="true">↓</span></a></div></div>
+          <div class="section-head"><p class="section-label">Aplicação comercial</p><div><h2 class="section-title" id="plataformas-title">As plataformas da EU⁺ Empresa têm um espaço próprio.</h2><p class="section-copy">Cada plataforma atende a contextos e necessidades específicos. Ao final desta apresentação, você poderá conhecer o site comercial e escolher por onde começar.</p></div></div>
         </div>
       </section>
 
@@ -252,7 +251,6 @@
             <div class="knowledge-side">
               <article class="knowledge-link"><small>Capacidade institucional</small><h3>Os Núcleos sustentam o Ecossistema.</h3></article>
               <article class="knowledge-link"><small>Confiança e continuidade</small><h3>Princípios e instrumentos de governança preservam coerência institucional.</h3></article>
-              <a class="knowledge-link" href="#estrutura-title"><small>Arquitetura de aplicação</small><h3>Veja como os AILs se conectam às plataformas ↓</h3></a>
             </div>
           </div>
         </div>
@@ -262,7 +260,7 @@
         <div class="container">
           <div class="leadership reveal">
             <figure class="leadership-photo"><img src="/img/bruno-vieira.jpeg" width="160" height="160" loading="lazy" decoding="async" alt="Retrato profissional de Bruno Vieira"><figcaption>Bruno Vieira · Serra, Espírito Santo</figcaption></figure>
-            <div><p class="section-label">Liderança estratégica</p><h2 id="lideranca-title">Bruno Vieira</h2><p>Fundador do Ecossistema EU⁺, administrador registrado no CRA-ES sob nº 28692, com mais de 25 anos de experiência em varejo, atacarejo, vendas corporativas e gestão comercial. Sua formação reúne Administração, especializações em gestão estratégica, controladoria e finanças, além de programas executivos. Sua atuação se concentra na estruturação de negócios, operações e inteligência aplicada à gestão.</p><a class="card-link" href="https://brunorsvieira.eumaisempresa.com.br/" target="_blank" rel="noopener">Conheça o perfil de Bruno Vieira <span aria-hidden="true">↗</span></a></div>
+            <div><p class="section-label">Liderança estratégica</p><h2 id="lideranca-title">Bruno Vieira</h2><p>Fundador do Ecossistema EU⁺, administrador registrado no CRA-ES sob nº 28692, com mais de 25 anos de experiência em varejo, atacarejo, vendas corporativas e gestão comercial. Sua formação reúne Administração, especializações em gestão estratégica, controladoria e finanças, além de programas executivos. Sua atuação se concentra na estruturação de negócios, operações e inteligência aplicada à gestão.</p></div>
           </div>
         </div>
       </section>
@@ -275,7 +273,8 @@
           <div class="journey-links" aria-label="Próximos caminhos do Ecossistema">
             <a href="/nucleos/"><strong>Conhecer os Núcleos</strong><span>Capacidades que sustentam o Ecossistema →</span></a>
             <a href="https://ails.eumaisempresa.com.br/"><strong>Abordagem AILs ↗</strong><span>Entender os Ambientes Inteligentes Leves</span></a>
-            <a href="https://brunorsvieira.eumaisempresa.com.br/"><strong>Bruno Vieira ↗</strong><span>Conhecer a trajetória do fundador</span></a>
+            <a href="https://plataformas.eumaisempresa.com.br/"><strong>Conhecer as Plataformas ↗</strong><span>Explorar as plataformas da EU⁺ Empresa</span></a>
+            <a href="https://brunorsvieira.eumaisempresa.com.br/"><strong>Conheça Bruno Vieira ↗</strong><span>Conhecer a trajetória do fundador</span></a>
           </div>
           <div class="hero-actions" aria-label="Próximos passos">
             <a class="button-gold" href="https://www.eumaisempresa.com.br/" target="_blank" rel="noopener">Conhecer a EU⁺ Empresa <span aria-hidden="true">↗</span></a>

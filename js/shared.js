@@ -90,6 +90,7 @@ function buildFooter() {
             <a href="${BASE}/faleconosco/">Fale conosco</a>
             <span class="footer-nav-subtitle">Transparência</span>
             <a href="${BASE}/governanca/">Governança</a>
+            <a href="https://ails.eumaisempresa.com.br/privacidade/">Privacidade e LGPD</a>
           </div>
         </div>
 

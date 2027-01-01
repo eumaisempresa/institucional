@@ -8,11 +8,9 @@ const NAV = [
 ];
 
 const CONTACT = {
-  nome:     'Bruno Vieira',
-  email:    'brunorsvieira@gmail.com',
-  emailCorp:'eumaisempresa@gmail.com',
-  phone:    '(27) 99813-1806',
-  linkedin: 'https://www.linkedin.com/company/eumaisempresa/?viewAsMember=true',
+  email: 'brunorsvieira@eumaisempresa.com.br',
+  faleconosco: 'https://institucional.eumaisempresa.com.br/faleconosco/',
+  linkedin: 'https://www.linkedin.com/company/eumaisempresa/',
 };
 
 // ── BUILD NAV ──
@@ -97,28 +95,9 @@ function buildFooter() {
         <div class="footer-contact">
           <div class="footer-contact-title">Conexões</div>
 
-          <a href="mailto:${CONTACT.email}" class="footer-contact-item">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <rect x="1.5" y="3" width="11" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M1.5 4l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-            </svg>
-            <span>${CONTACT.email}</span>
-          </a>
+          <a href="${CONTACT.faleconosco}" class="footer-contact-item"><span>Fale Conosco</span></a>
 
-          <a href="mailto:${CONTACT.emailCorp}" class="footer-contact-item">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <rect x="1.5" y="3" width="11" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M1.5 4l5.5 4 5.5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-            </svg>
-            <span>${CONTACT.emailCorp}</span>
-          </a>
-
-          <a href="tel:+5527998131806" class="footer-contact-item">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M2.5 2.5h3l1 2.5-1.5 1.5a7 7 0 002.5 2.5L9 7.5l2.5 1v3a1 1 0 01-1 1A10 10 0 011.5 3.5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>${CONTACT.phone}</span>
-          </a>
+          <a href="mailto:${CONTACT.email}" class="footer-contact-item"><span>${CONTACT.email}</span></a>
 
           <a href="${CONTACT.linkedin}" target="_blank" rel="noopener" class="footer-contact-item">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -132,7 +111,7 @@ function buildFooter() {
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-copy">© 2026 Ecossistema EU⁺ · institucional.eumaisempresa.com.br · Todos os direitos reservados</p>
+        <p class="footer-copy">© 2027 Ecossistema EU⁺ · institucional.eumaisempresa.com.br · Todos os direitos reservados</p>
           <p class="footer-purpose">Você é o EU. Nós somos o + que soma com você.</p>
       </div>
     </div>`;
